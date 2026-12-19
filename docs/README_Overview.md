@@ -27,21 +27,15 @@ The Memory Management Unit (MMU) provides architectural enhancements to the 6502
 Requirements for the Virtual Memory Kernel (VMK) are:
 
 *   Multi-Tasking – More than one active process in memory at a time.
-
 *   Preemptive Tasking – Processes are blocked to allow other processes access to computer resources.
-
 *   Kernel/User Mode – Certain system resources are protected from processes running in user mode.
-
 *   Virtual Memory – Each process sees a continuous 64KB memory environment.
 <!--- MARKUP.INSERT.TEXT.STOP: ID=VMK.Reqs -->
 
 <!--- MARKUP.INSERT.TEXT.START: ID=MMU.Reqs -->
 Requirements for the Memory Management Unit (MMU) are:
 
-*   A configurable MMU allowing variable address bus widths and page sizes.
-*   Up to a 24-bit 16MB address space shared by RAM, ROM and memory mapped I/O.
-*   Page sizes varying from 128 thru 32768 bytes.
 *   Support of Kernel and User modes.
 *   Support of a boot mode.
-*   All control logic implemented with Small Scale Integration (SSI) 7400 series ICs.  (We will not be using the 74610, 611, 612 or 631 ICs.)  However, LSI devices (and Arduinos) may be used for complex functions such as video, mass storage and serial communication; objectives not stated within the scope of this project.
+*   All control logic implemented with Small Scale Integration (SSI) 7400 series ICs.  (We will not be using the 74610, 611, 612 or 631 ICs.)  However, LSI devices (and Arduinos) may be used for complex functions such as video, mass storage and serial communication; objectives not within the scope of this project.
 <!--- MARKUP.INSERT.TEXT.STOP: ID=MMU.Reqs -->

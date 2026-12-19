@@ -15,11 +15,8 @@
 Requirements for the Virtual Memory Kernel (VMK) are:
 
 *   Multi-Tasking – More than one active process in memory at a time.
-
 *   Preemptive Tasking – Processes are blocked to allow other processes access to computer resources.
-
 *   Kernel/User Mode – Certain system resources are protected from processes running in user mode.
-
 *   Virtual Memory – Each process sees a continuous 64KB memory environment.
 
 <!--- MARKUP.MARK.TEXT.STOP: ID=VMK.Reqs -->
