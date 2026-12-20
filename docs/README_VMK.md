@@ -12,7 +12,7 @@
 
 <!--- MARKUP.MARK.TEXT.START: ID=VMK.Reqs -->
 
-Requirements for the Virtual Memory Kernel (VMK) are:
+Requirements of a Virtual Memory Kernel (VMK) are:
 
 *   Multi-Tasking – More than one active process in memory at a time.
 *   Preemptive Tasking – Processes are blocked to allow other processes access to computer resources.

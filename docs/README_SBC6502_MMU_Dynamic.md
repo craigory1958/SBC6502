@@ -15,10 +15,10 @@
 <!--- MARKUP.INSERT.TEXT.STOP: ID=SBC6502.Header -->
 
 <!--- MARKUP.INSERT.TEXT.START: ID=MMU.Reqs -->
-Requirements for the Memory Management Unit (MMU) are:
+Requirements of a Memory Management Unit (MMU) are:
 
-*   Kernel and User modes: must provide a protected sandbox for users processes.
-*   Boot Mode: provides an unprotected standard 64KB memory footprint during booting.
+*   Kernel/User Mode - Provide a protected sandbox for users processes.
+*   Boot Mode - Provides an unprotected standard 64KB memory footprint during booting.
 *   In the spirit of retro-computing, control logic will be implemented with Small Scale Integration (SSI) 7400 series ICs.  (We will not be using the 74610, 611, 612 or 631 ICs.)  However, LSI devices, FPLAs, and Arduinos may be used for complex functions such as video, mass storage and serial communication; objectives not within the scope of this project.
 <!--- MARKUP.INSERT.TEXT.STOP: ID=MMU.Reqs -->
 
@@ -69,9 +69,9 @@ MSV(s) - Memory Segment Vector(s)
     ┌─┬─┬─┬─────────────────────────┐
     │5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0│
     └┬┴┬┴┬┴────────────┬────────────┘
-     │ │ │             └──────────────┤ Upper Effective Address Bits (0-13 bits)
+     │ │ │             └──────────────┤ Segment Index Address Bits (0-13 bits)
      │ │ │
-     │ │ └────────────────────────────┤ Page Dirty
+     │ │ └────────────────────────────┤ SEGMENT Dirty
      │ │
      │ └──────────────────────────────┤ Write Enable
      │
