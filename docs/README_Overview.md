@@ -54,17 +54,30 @@ Parameters for the following discussion:
 
 * 16-bit processor address - 64KB memory
 * 20-bit effective address - 1MB total physical memory
-* 6-bit page segment ID - 64 segemnts per process [20 effective address bits - 16 processor address bits]
-* 10-bit page segment size - 1KB segment size [16 processor address bits - 6 page segment ID bits]
-* 10-bit segment address size - 1024 segments [20 effective address bits - 10 page segment size bits]
-* 7-bit process ID - 128 processes (127 user and 1 kernel)
-* 13-bit segment vector index - 8KB MSV Table size [7 process ID bits + 6 page segment ID bits]
+* 6-bit page segment ID - 64 segemnts per process [6 = 20 effective address bits - 16 processor address bits]
+* 10-bit page segment size - 1KB segment size [10 = 16 processor address bits - 6 page segment ID bits]
+* 10-bit segment address size - 1024 segments [10 = 20 effective address bits - 10 page segment size bits]
+* 7-bit process ID - 128 processes (1 kernel and 127 users processes)
+* 13-bit segment vector index - 8KB MSV Table size [13 = 7 process ID bits + 6 page segment ID bits]
 
-Physical memory is divided into 1KB fixed sized page segments.  Each running process is assigned a unique PID.  The VMK assigns page segments to processes and corrdinates with the MMU by storing thes segment assignments in the Memory Segment Vector (MSV) Table.  The MSV Table is an allocation of memory-mapped I/O in page segments assigned to the Kernel, PID 0.
+Physical memory is divided into 1KB fixed-sized page segments.  Each running process is assigned a unique PID.  The VMK assigns page segments to processes and corrdinates with the MMU by storing thes segment assignments in the Memory Segment Vector (MSV) Table.  The MSV Table is an allocation of memory-mapped I/O in page segments assigned to the Kernel, PID 0.
 
 
 ```
-MSV(s) - Memory Segment Vector(s)
+Mode Register
+
+    ┌─┬─────────────┐
+    │7 6 5 4 3 2 1 0│
+    └┬┴──────┬──────┘
+     │       └────────┤ PID (7 bits)
+     │
+     └────────────────┤ ~Boot Mode (0 is enabled) / Address Translate Mode (1 is enanled)
+
+```
+#### The Mode Register enables/diables address translation and holds the current process ID.
+
+```
+Memory Segment Vector(s)
 
     ┌─┬─┬─┬─────────────────────────┐
     │5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0│
@@ -81,23 +94,14 @@ MSV(s) - Memory Segment Vector(s)
 ```
 #### Each MSV is 16-bits wide (2 consecutive memory bytes): 3 segment status bits, 10 Segment Address Bits, and 3 unused bits.
 
-```
-R0 - Mode Register
-
-    ┌─┬─────────────┐
-    │7 6 5 4 3 2 1 0│
-    └┬┴──────┬──────┘
-     │       └────────┤ PID (7 bits)
-     │
-     └────────────────┤ ~Boot Mode (0 is enabled) / Address Translate Mode (1 is enanled)
 
 ```
-
-```
+             PID
      ┌─┬─────────────┐
-     │1│0 0 0 1 0 0 1│ Mode Register
+     │?│0 0 0 1 0 0 1│ Mode Register
      └─┴──────┬──────┘
               │
+              │        Segment ID    Segment Offset
               │      ┌───────────┬───────────────────┐
               │      │0 0 0 0 0 0│0 0 0 0 0 1 1 1 1 1│ Processor Address
               │      └─────┬─────┴─────────┬─────────┘
@@ -109,8 +113,10 @@ R0 - Mode Register
    ┌───│0 0 0 1 0 0 1│0 0 0 0 0 0│ MSV index     │
    │   └─────────────┴───────────┘               │
    │                                             │
+   │                                             │
+   │                  Segment Address            │
    │   ┌─┬─┬─┬─────┬───────────────────┐         │
-   └──▷│1│?│?│x x x│0 1 0 0 1 1 1 1 0 0│ MSV     │
+   └──>│?│?│?│x x x│0 1 0 0 1 1 1 1 0 0│ MSV     │
        └─┴─┴─┴─────┴─────────┬─────────┘         │
                              │                   │
                              │                   │
@@ -119,3 +125,6 @@ R0 - Mode Register
                    │0 1 0 0 1 1 1 1 0 0│0 0 0 0 0 1 1 1 1 1│ Effective Address
                    └───────────────────┴───────────────────┘
 ```
+#### Translating process 8's memory request of 0x01FF to a physical address of 0x6F01F.
+
+This example supports 128 processes (7-bit PID) and would require 8MB to allocate an entire 64KB to each process.  A 20-bit effective address can address a total of only 1MB.  The VMK OS is may be required to swap in/out memory pages when to total amount of physical memory is samller than the possible total memory requeted by running processes. Implemeting an MMU that is configurable at boot time, allows simulation of memory usage under varying simulated process loads.
