@@ -46,7 +46,7 @@ Requirements of a Memory Management Unit (MMU) are:
 > With the 6502, there is only the 16-bit, 64KB memory space.  And we want to provide each process its own (up to) 64KB memory space by allocating a larger physical memory space.  The MMU maps the 6502’s 16-bit physical address into a larger effective address.
 
 
-## Mapping Memory
+## Memory Mapping
 
 The Virtual Memory Kernel (VMK) and Memory Management Unit (MMU) work in concert to provide each running process a "standard" 64KB address space. This includes a Zero Page, a Stack, etc.
 
@@ -54,56 +54,20 @@ Parameters for the following discussion:
 
 * 16-bit processor address - 64KB memory
 * 20-bit effective address - 1MB total physical memory
-* 6-bit page segment ID - 64 segemnts per process [6 = 20 effective address bits - 16 processor address bits]
-* 10-bit page segment size - 1KB segment size [10 = 16 processor address bits - 6 page segment ID bits]
-* 10-bit segment address size - 1024 segments [10 = 20 effective address bits - 10 page segment size bits]
-* 7-bit process ID - 128 processes (1 kernel and 127 users processes)
-* 13-bit segment vector index - 8KB MSV Table size [13 = 7 process ID bits + 6 page segment ID bits]
+* 10-bit page segment size - 1KB segments size [10 = 16 processor address bits - 6 page segment ID bits]
 
 Physical memory is divided into 1KB fixed-sized page segments.  Each running process is assigned a unique PID.  The VMK assigns page segments to processes and corrdinates with the MMU by storing thes segment assignments in the Memory Segment Vector (MSV) Table.  The MSV Table is an allocation of memory-mapped I/O in page segments assigned to the Kernel, PID 0.
 
 
 ```
-Mode Register
-
-    ┌─┬─────────────┐
-    │7 6 5 4 3 2 1 0│
-    └┬┴──────┬──────┘
-     │       └────────┤ PID (7 bits)
-     │
-     └────────────────┤ ~Boot Mode (0 is enabled) / Address Translate Mode (1 is enanled)
-
-```
-#### The Mode Register enables/diables address translation and holds the current process ID.
-
-```
-Memory Segment Vector(s)
-
-    ┌─┬─┬─┬─────────────────────────┐
-    │5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0│
-    └┬┴┬┴┬┴─────┴────────┬──────────┘
-     │ │ │      │        └────────────┤ Segment Address Bits (10 bits)
-     │ │ │      │
-     │ │ │      └─────────────────────┤ not used in this example (3 bits)
-     │ │ │
-     │ │ └────────────────────────────┤ Segment Dirty
-     │ │
-     │ └──────────────────────────────┤ Write Enable
-     │
-     └────────────────────────────────┤ Vector Enable
-```
-#### Each MSV is 16-bits wide (2 consecutive memory bytes): 3 segment status bits, 10 Segment Address Bits, and 3 unused bits.
-
-
-```
              PID
      ┌─┬─────────────┐
-     │?│0 0 0 1 0 0 1│ Mode Register
+     │x│0 0 0 1 0 0 1│ Mode Register
      └─┴──────┬──────┘
               │
               │        Segment ID    Segment Offset
               │      ┌───────────┬───────────────────┐
-              │      │0 0 0 0 0 0│0 0 0 0 0 1 1 1 1 1│ Processor Address
+              │      │0 0 0 0 0 0│0 1 1 1 1 1 1 1 1 1│ Processor Address
               │      └─────┬─────┴─────────┬─────────┘
               │            │               │
               │            │               │
@@ -115,16 +79,16 @@ Memory Segment Vector(s)
    │                                             │
    │                                             │
    │                  Segment Address            │
-   │   ┌─┬─┬─┬─────┬───────────────────┐         │
-   └──>│?│?│?│x x x│0 1 0 0 1 1 1 1 0 0│ MSV     │
-       └─┴─┴─┴─────┴─────────┬─────────┘         │
+   │   ┌───────────┬───────────────────┐         │
+   └──>│x x x x x x│0 1 0 0 1 1 1 1 0 0│ MSV     │
+       └───────────┴─────────┬─────────┘         │
                              │                   │
                              │                   │
                              ∇                   ∇
                    ┌───────────────────┬───────────────────┐
-                   │0 1 0 0 1 1 1 1 0 0│0 0 0 0 0 1 1 1 1 1│ Effective Address
+                   │0 1 0 0 1 1 1 1 0 0│0 1 1 1 1 1 1 1 1 1│ Effective Address
                    └───────────────────┴───────────────────┘
 ```
-#### Translating process 8's memory request of 0x01FF to a physical address of 0x6F01F.
+#### Translating process 8's memory request of 0x01FF to a physical address of 0x6F1FF.
 
-This example supports 128 processes (7-bit PID) and would require 8MB to allocate an entire 64KB to each process.  A 20-bit effective address can address a total of only 1MB.  The VMK OS is may be required to swap in/out memory pages when to total amount of physical memory is samller than the possible total memory requeted by running processes. Implemeting an MMU that is configurable at boot time, allows simulation of memory usage under varying simulated process loads.
+This example supports 128 processes (7-bit PID) and would require 8MB to allocate an entire 64KB to each process.  A 20-bit effective address can address a total of only 1MB.  The VMK may be required to swap in/out memory pages when the total amount of physical memory is samller than the possible total memory requeted by all running processes. Implemeting an MMU that is configurable at boot time, allows simulation of memory usage under varying simulated process loads.

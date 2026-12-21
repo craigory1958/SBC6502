@@ -71,7 +71,7 @@ MSV(s) - Memory Segment Vector(s)
     └┬┴┬┴┬┴────────────┬────────────┘
      │ │ │             └──────────────┤ Segment Index Address Bits (0-13 bits)
      │ │ │
-     │ │ └────────────────────────────┤ SEGMENT Dirty
+     │ │ └────────────────────────────┤ Segment Dirty
      │ │
      │ └──────────────────────────────┤ Write Enable
      │

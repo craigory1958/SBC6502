@@ -12,7 +12,7 @@
 ---
 <!--- MARKUP.INSERT.TEXT.STOP: ID=SBC6502.Header -->
 
-The 6502 is an 8-bit processor from the 70's with a 16-bit 65KB memory model. The address space is proportioned off for the Zero Page (256 bytes), Stack (256 bytes) and interrupt vectors (6 bytes) and uses memory mapped I/O. The goal of this project is to develop the hardware to support a full fledge preemptive multi-tasking kernel that presents each process with the full 6502 64KB address space.
+The 6502 is an 8-bit processor from the 70's with a 16-bit 64KB memory model. The address space is proportioned off with a Zero Page (256 bytes), Stack (256 bytes), and interrupt vectors (6 bytes) and uses memory-mapped I/O. The goal of this project is to develop the hardware that can to support a full fledge preemptive multi-tasking kernel that presents each process with the full 6502 64KB address space.
 
 Why a 6502 and not a more modern, more powerful microprocessor?  I want to study the hardware (and software) requirements of providing a modern computer system. I also have fond memories of owning a KIM-1 and using it in my undergraduate studies. The 6502 is my favorite microprocessor.
 

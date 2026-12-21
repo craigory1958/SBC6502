@@ -29,3 +29,25 @@ Use current process id and upper address bits to index segment table
 Concatinate address vector and lower address bits to generate an effective address
 
 The MMU provides a protected Kernal Mode by intercepting the BRK and RTI instructions and preventing out of bound address references.
+
+<!--- MARKUP.MARK.TEXT.START: ID=MMU.Boot.Memory.Map -->
+
+```
+           ┌───────────────┐
+    0x0000 │               │
+           │               │
+           │     44 KB     │
+           │      RAM      │
+           │               │
+           │               │ 0xA9FF
+           ├───────────────┤
+    0xB000 │               │
+           │     16 KB     │
+           │      MMU      │
+           │               │ 0xEFFF
+           ├───────────────┤
+    0xF000 │      4 KB     │
+           │      ROM      │ 0xFFFF
+           └───────────────┘
+```
+<!--- MARKUP.MARK.TEXT.STOP: ID=MMU.Boot.Memory.Map -->
